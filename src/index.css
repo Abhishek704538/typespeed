@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #2c2e33;
+  --color-bg-darker: #1e2024;
+  --color-bg-glass: rgba(30, 32, 36, 0.7);
+  --color-accent-yellow: #e2b714;
+  --color-text-correct: #d1d0c5;
+  --color-text-wrong: #ca4754;
+  --color-text-upcoming: #646669;
+  
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom global overrides */
+html, body {
+  background-color: #2c2e33;
+  color: #646669;
+  font-family: "Outfit", sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Blinking Caret animation */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1s infinite;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1e2024;
+}
+::-webkit-scrollbar-thumb {
+  background: #646669;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e2b714;
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  background: rgba(30, 32, 36, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(226, 183, 20, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Custom transition for keys */
+.key-transition {
+  transition: background-color 0.08s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
